@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ColorNoise for Mac</title>
+    <meta
+      name="description"
+      content="ColorNoise is a simple Mac menu bar app for white, pink, and brown noise."
+    />
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --card: rgba(255, 255, 255, 0.78);
+        --line: rgba(17, 17, 17, 0.08);
+        --text: #101114;
+        --muted: #69707d;
+        --shadow: 0 24px 70px rgba(17, 24, 39, 0.12);
+        --radius: 28px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        min-width: 320px;
+        background:
+          radial-gradient(circle at top left, rgba(142, 214, 255, 0.45), transparent 32%),
+          radial-gradient(circle at 100% 0%, rgba(199, 245, 219, 0.4), transparent 26%),
+          linear-gradient(180deg, #fbfbfc 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        width: min(1100px, calc(100% - 28px));
+        margin: 0 auto;
+        padding: 20px 0 28px;
+      }
+
+      .panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+        gap: 28px;
+        align-items: center;
+        min-height: calc(100svh - 48px);
+        padding: 28px;
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 34px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(22px);
+      }
+
+      .copy {
+        padding: 10px 4px 10px 2px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .brand img {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        box-shadow: 0 16px 32px rgba(17, 17, 17, 0.16);
+      }
+
+      .brand-name {
+        display: block;
+        font-size: 1.08rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-meta {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 10ch;
+        font-size: clamp(3rem, 7vw, 5.5rem);
+        line-height: 0.94;
+        letter-spacing: -0.06em;
+      }
+
+      .lead {
+        max-width: 34rem;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.8vw, 1.14rem);
+        line-height: 1.6;
+      }
+
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .facts li {
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.76);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: #222831;
+        font-size: 0.94rem;
+        white-space: nowrap;
+      }
+
+      .badge-wrap {
+        margin-top: 24px;
+      }
+
+      .badge {
+        display: inline-block;
+      }
+
+      .badge img {
+        width: 190px;
+        height: auto;
+      }
+
+      .mini {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .visual {
+        position: relative;
+      }
+
+      .screen-shell {
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(17, 17, 17, 0.08);
+        border-radius: var(--radius);
+        box-shadow: 0 18px 50px rgba(17, 24, 39, 0.1);
+      }
+
+      .screen-shell img {
+        border-radius: 20px;
+      }
+
+      .legal {
+        display: block;
+        margin-top: 7px;
+        color: rgba(105, 112, 125, 0.88);
+        font-size: 0.78rem;
+      }
+
+      @media (max-width: 920px) {
+        .panel {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          gap: 20px;
+          padding: 20px;
+        }
+
+        h1 {
+          max-width: 12ch;
+        }
+
+        .visual {
+          max-width: 620px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          width: min(100% - 16px, 1100px);
+          padding: 8px 0 18px;
+        }
+
+        .panel {
+          padding: 16px;
+          border-radius: 24px;
+        }
+
+        .brand {
+          margin-bottom: 16px;
+        }
+
+        .brand img {
+          width: 48px;
+          height: 48px;
+          border-radius: 14px;
+        }
+
+        h1 {
+          font-size: clamp(2.5rem, 13vw, 3.7rem);
+        }
+
+        .facts {
+          gap: 8px;
+        }
+
+        .facts li {
+          font-size: 0.88rem;
+          white-space: normal;
+        }
+
+        .badge img {
+          width: 168px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel">
+        <div class="copy">
+          <div class="brand">
+            <img
+              src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/24/74/08/247408ee-c6ee-b590-02c8-d1f1dff7b695/AppIcon-0-0-85-220-0-0-6-0-2x-0-0-0.png/512x512bb.png"
+              alt="ColorNoise app icon"
+            />
+            <div>
+              <span class="brand-name">ColorNoise</span>
+              <span class="brand-meta">Simple background noise for Mac</span>
+            </div>
+          </div>
+
+          <p class="eyebrow">Menu bar app</p>
+          <h1>White, pink, and brown noise.</h1>
+          <p class="lead">
+            ColorNoise gives you fast access to calming sound from your Mac menu bar.
+            Open it in one click, tune the volume, use smooth fade in and fade out,
+            and keep focus or rest without extra clutter.
+          </p>
+
+          <ul class="facts" aria-label="App highlights">
+            <li>White, pink, brown noise</li>
+            <li>Effects and presets</li>
+            <li>Launch at login</li>
+            <li>AirPods support</li>
+          </ul>
+
+          <div class="badge-wrap">
+            <a
+              class="badge"
+              href="https://apps.apple.com/sk/app/colornoise/id1640045375?mt=12"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Download ColorNoise on the Mac App Store"
+            >
+              <img
+                src="https://tools.applemediaservices.com/api/badges/download-on-the-mac-app-store/black/en-us?size=250x83"
+                alt="Download on the Mac App Store"
+              />
+            </a>
+          </div>
+
+          <p class="mini">
+            Free • macOS 26+ • No data collected
+            <span class="legal">
+              Apple, the Apple logo, and Mac App Store are trademarks of Apple Inc.
+            </span>
+          </p>
+        </div>
+
+        <div class="visual">
+          <div class="screen-shell">
+            <img
+              src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bc/d0/7b/bcd07b29-209f-d533-6f0c-54e0f387c381/ColorNoise.png/1600x1000bb.jpg"
+              alt="ColorNoise screenshot"
+            />
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </body>
+</html>

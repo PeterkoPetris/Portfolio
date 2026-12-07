@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+    <head>
+<script>
+  // Inject gradient animation styles via JS
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    #role {
+   background: linear-gradient(90deg, rgb(232, 122, 67), rgb(232, 71, 53), rgb(232, 122, 67));
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 5s ease infinite;
+      font-weight: bold;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // JavaScript role cycling
+  const roles = ["iOS Engineer", "Designer", "Teacher", "PhD. Student"];
+  let index = 0;
+
+  setInterval(() => {
+    document.getElementById("role").textContent = roles[index];
+    index = (index + 1) % roles.length;
+  }, 1300);
+</script>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="stylesheet" href="styles.css">
+     <link rel="icon" type="image/x-icon" href="favicona.png">
+        <!-- =====BOX ICONS===== -->
+        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+
+        <title>Peter Hafner</title>
+        
+    </head>
+    <body>
+        <!--===== HEADER =====-->
+        <header class="l-header">
+            <nav class="nav bd-grid">
+                <div>
+                    <a href="#" class="nav__logo">Peter Hafner</a>
+                </div>
+
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="#home" class="nav__link active">Home</a></li>
+                         <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                        <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav__toggle" id="nav-toggle">
+                    <i class='bx bx-menu'></i>
+                </div>
+            </nav>
+        </header>
+
+        <main class="l-main">
+            <!--===== HOME =====-->
+             <img class="hero-image" src="hero.png" alt="Hero Image">
+    <div class="content">
+            <section class="home bd-grid" id="home">
+                <div class="home__data">
+           <h1 class="home__title">
+  Hi,<br>
+  I'm <span class="home__title-color">Peter</span><br>
+  <span id="role">iOS Developer</span><br>
+</h1>
+                   
+                </div>
+
+                <div>
+                     <img src="xcode.png"  height="50"  width="50"  alt="">
+                     <img src="swift.png"  height="50" width="50"   alt="">
+                    <img src="appstore.png"  height="50"  width="50"  alt="">
+                </div>
+
+                <div class="home__img">
+                    <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <mask id="mask0" mask-type="alpha">
+                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
+                        </mask>
+                        <g mask="url(#mask0)">
+                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
+                            <image class="home__blob-img" x="50" y="60" href="perfilo.png"/>
+                        </g>
+                    </svg>
+                </div>
+                
+            </section>
+           </div>
+              
+                     <!--===== ABOUT =====-->
+            <section class="about section " id="about">
+                <h2 class="section-title">About</h2>
+
+                <div class="about__container bd-grid">
+                    <div class="about__img">
+                       <a href="https://drive.google.com/file/d/1pHh5f_i5rFBNT7TVWI4eU5h9LO3Fm7Bw/view?usp=drivesdk" class="work__img">
+                        <img src="cv.png" alt="">
+                        <h4>from 2021</h4>
+                       </a>
+                    </div>
+                    
+                    <div>
+                        <h2 class="about__subtitle">I'm Peter Hafner</h2>
+                        <p class="about__text">I am a teacher and a PhD student in Computer Science at the University of Ss. Cyril and Methodius in Trnava, Slovakia. My interests include Apple technology, human-computer interaction (HCI), design, computer music, and more. I have published several apps on the App Store and enjoy creating things. </p>           
+                        <br>
+                           <br>
+                            <div> 
+                        <h5 class="about__subtitle">Teacher at University of Ss.Cyril and Methodius</h5>
+                        <h5 class="about__subtitle"> SSC - Distinguished Winner</h5>
+                        <h5 class="about__subtitle">Interned at Oko app -  Design Award Winner</h5>
+                         
+                    </div> 
+                    </div>   
+                   
+                </div>
+            </section>
+   <!--===== WORK =====-->
+ 
+   <div id="ios-developer-portfolio" >
+  <h1 id="work">Work</h1>
+    <div class="app-grid">
+                 <div class="app-card">
+            <img src="harmonizer.png" alt="App 1">
+            <h2>Harmonizer - AUv3</h2>
+            <p>Real-time vocal harmonizer for iPhone and iPad. Sing into a microphone, select piano keys or chord pads, and hear live harmonies with low latency. Use it as a standalone instrument or load it as an AUv3 effect in compatible hosts such as GarageBand and Logic Pro for iPad.</p>
+           <br>
+            <br>
+            
+                 <a class="appstore-badge" href="https://apps.apple.com/sk/app/harmonizer-auv3/id6791999719"><img src="appstorebadge.png" alt="Download on App Store" /></a>
+        </div>
+             <div class="app-card">
+            <img src="ssc.png" alt="App 1">
+            <h2>Vision of inspiration</h2>
+            <p>My winning submission for the Apple Swift Student Challenge earned me the title of Distinguished Winner, and I had the incredible opportunity to attend WWDC24!</p>
+           <br>
+            <br>
+            
+                  <a href="https://www.wwdcscholars.com/s/ED5F83CB-E14F-472E-AF03-3A65BE6D2247/2024">WWDC Scholars profile</a>
+        </div>
+        <div class="app-card">
+            <img src="work1.png" alt="App 1">
+             <h2>Play&Sing</h2>
+            <p>App designed for piano singers. Support for MIDI keyboard with sustain pedal and external audio interfaces.</p>
+            <br>
+            <br>
+            
+                 <a class="appstore-badge" href="https://apps.apple.com/app/play-sing/id1633212114"><img src="appstorebadge.png" alt="Download on App Store" /></a>
+       </div>
+          <div class="app-card">
+            <img src="ColorNoise.png" alt="App 1">
+            <h2>ColorNoise</h2>
+            <p>Created for playback of white, pink and brown noise. This app was featured on ProductHunt twice.</p>
+           <br>
+            <br>
+            
+                 <a class="appstore-badge" href="https://apps.apple.com/app/colornoise/id1640045375"><img src="macappstorebadge.png" alt="Download on App Store" /></a>
+        </div>
+           <div class="app-card">
+            <img src="mouthpedalimage.png" alt="App 1">
+            <h2>MouthPedal</h2>
+            <p>This app empowers especialy people with disabilities. It let you to control sustain pedal on piano with your mouth.</p>
+           <br>
+            <br>
+            
+                 <a class="appstore-badge" href="https://apps.apple.com/app/mouthpedal/id6448126913"><img src="appstorebadge.png" alt="Download on App Store" /></a>
+        </div>
+              <div class="app-card">
+            <img src="workPocketML.png" alt="App 1">
+            <h2>PocketML</h2>
+            <p>University project - app for training ML models and prediction. Uses Apple Charts framework. Allows .xls file import.</p>
+            <br>
+            <br>
+        <a class="appstore-badge" href="https://apps.apple.com/app/pocketml/id6475358505?l"><img src="appstorebadge.png" alt="Download on App Store" /></a>
+        </div>
+          <div class="app-card">
+            <img src="work2.png" alt="App 1">
+            <h2>CarPad</h2>
+            <p>University project - app for drivers. Combining map navigation, radio & contacts into one app. App uses MapKit, Contacts, AVPlayer and more.</p>
+            <br>
+            <br>
+            <a href="https://drive.google.com/file/d/1NbSYf1Bra62ij_2CjoZtz37UCW8j_f3v/view?usp=sharing">Watch video</a>
+        </div>
+          <div class="app-card">
+             <img src="work3.jpg" alt="App 1">
+            <h2>AudioLooper</h2>
+            <p>University project - audio looper with multiple functionalities. Support for MIDI controller and external audio interfaces</p>
+            <a href="https://drive.google.com/file/d/1sfL1jnvy7SUUd87KjiXWmE71Pbf30fvD/view?usp=sharing">Watch video</a>
+        </div>
+          <div class="app-card">
+            <img src="work4.png" alt="App 1">
+           <h2>Optimistic Conway's Game of Life</h2>
+            <p>Story about how I made a mistake while implementing my university homework. Surprisingly, the mistake ended up creating something unexpectedly nice.</p>
+            <a href="https://medium.com/@peterhafner_56572/optimistic-conways-game-of-life-d33e6e65ab8">Read on Medium</a>
+        </div>
+          <div class="app-card">
+            <img src="iPod.png" alt="App 1">
+            <h2>Jet Black iPod nano</h2>
+            <p>Fan art created in Blender. I wanted to bring something modern like Jet Black finish into an old-school iPod. I've used music cover arts with Jet Black finish to get methaphory of music inside device. </p>
+            <a href="iPodRender.png">Show render</a>
+        </div>
+         <div class="app-card">
+            <img src="work6.jpeg" alt="App 1">
+            <h2>NightLamp</h2>
+            <p>Render of night lamp created in Blender. Designed specifically for charging Apple Watch and iPhone MagSafe Charge</p>
+            <a href="work6.jpeg">Show render</a>
+        </div>
+        <!-- ...more apps... -->
+    </div>
+
+</div>
+            
+     
+
+        
+         
+
+         
+        </main>
+
+        <!--===== FOOTER =====-->
+        
+      <footer class="footer">
+            
+    <p class="footer__title">M.Sc. Peter Hafner</p>
+    <div class="footer__social">
+        <h5>
+            <span class="email-address">hafner.developer@gmail.com</span>
+          
+        </h5>
+          <button class="copy-button" onclick="copyToClipboard('hafner.developer@gmail.com')">Copy</button>
+    </div>
+  
+    
+</footer>
+
+<script>
+    function copyToClipboard(text) {
+        const input = document.createElement('textarea');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        alert('Email address copied to clipboard: ' + text);
+    }
+    
+</script>
+
+
+        <!--===== SCROLL REVEAL =====-->
+        <script src="https://unpkg.com/scrollreveal"></script>
+
+        <!--===== MAIN JS =====-->
+        <script src="main.js"></script>
+    
+     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+        #ios-developer-portfolio * {
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        #ios-developer-portfolio {
+       background: linear-gradient(45deg, #e5e5e5, #d1d1d1, #bcbcbc, #a7a7a7);
+
+            padding: 50px 0;
+        }
+        
+        #ios-developer-portfolio h1 {
+            text-align: center;
+             color: #333333;
+            font-weight: bold;
+            font-size: 3em;
+            margin-bottom: 30px;
+        }
+        
+        #ios-developer-portfolio .app-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        #ios-developer-portfolio .app-card {
+            background: #fff;
+            width: calc(100% / 3 - 40px);
+            margin: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1),
+                        0px 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.5s;
+        }
+
+        #ios-developer-portfolio .app-card:hover {
+            transform: scale(1.05);
+        }
+
+        #ios-developer-portfolio .app-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        #ios-developer-portfolio .app-card h2 {
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        #ios-developer-portfolio .app-card p {
+            text-align: justify;
+        }
+
+        #ios-developer-portfolio .app-card a {
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            color: #fff;
+            background: linear-gradient(45deg, #6db3f2, #54a3ee, #3698e1, #1e6fe9);
+            border-radius: 50px;
+            text-decoration: none;
+            transition: background 0.5s;
+        }
+
+        #ios-developer-portfolio .app-card a:hover {
+            background: linear-gradient(45deg, #54a3ee, #3698e1, #1e6fe9, #6db3f2);
+        }
+        
+         #ios-developer-portfolio .app-card a.appstore-badge {
+        background: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    #ios-developer-portfolio .app-card a.appstore-badge img {
+        width: 60%; /* adjust as needed */
+        height: auto;
+        display: block;
+        margin: 0 auto; /* center the image */
+    }
+      <style>
+        /* Add this CSS for card alignment */
+        #ios-developer-portfolio .app-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        #ios-developer-portfolio .app-card {
+            background: #fff;
+            width: calc(100% / 3 - 40px);
+            margin: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1),
+                        0px 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.5s;
+            display: flex; /* Added */
+            flex-direction: column; /* Added */
+            justify-content: space-between; /* Added */
+        }
+
+        #ios-developer-portfolio .app-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        #ios-developer-portfolio .app-card h2 {
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        #ios-developer-portfolio .app-card p {
+            text-align: center;
+        }
+
+        #ios-developer-portfolio .app-card a {
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            color: #fff;
+             background: linear-gradient(45deg, #999999, #888888, #777777, #666666);
+            border-radius: 20px;
+            text-decoration: none;
+        }
+ .hero-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.1;
+     
+           
+        }
+     
+
+
+        @media (max-width: 768px) {
+            #ios-developer-portfolio .app-card {
+                width: calc(100% / 2 - 40px);
+            }
+        }
+
+        @media (max-width: 500px) {
+            #ios-developer-portfolio .app-card {
+                width: 100%;
+                margin: 20px 0;
+            }
+        }
+    </style>
+    
+    </body>
+    
+</html>
+

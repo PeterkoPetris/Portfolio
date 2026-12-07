@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produkty študentov informatiky</title>
+    <style>
+        h2 sup.h2-sup {
+            font-size: inherit;
+            font-weight: inherit;
+            vertical-align: super;
+            line-height: 1;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        body {
+            margin-top: 120px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+              background: rgba(255, 255, 255, 0.95);
+               backdrop-filter: blur(10px); 
+        }
+
+        .header img {
+            height: 50px;
+            margin-right: 15px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+        }
+
+        .header .right {
+            margin-left: auto;
+            margin-right: 40px;
+            height: 30px; 
+        }
+        
+        .img_footer{
+            margin-left: auto;
+            margin-right: 40px;
+            height: 40px; 
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+      .app-card {
+    background: white;
+    padding: 15px; /* Tento padding zabezpečí medzeru od spodku */
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: 0.3s;
+    color: gray;
+    /* --- PRIDANÉ PRAVIDLÁ --- */
+    display: flex;
+    flex-direction: column;
+    /* min-height: 250px; /* Voliteľné */ */
+}
+
+.app-author-info {
+    margin-top: auto; /* Odtlačí element na spodok */
+    font-size: 0.9em; /* Voliteľný štýl */
+    color: #666;      /* Voliteľný štýl */
+}
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            
+        }
+
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            flex-shrink: 0;
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+   color: black;
+        }
+
+        .card-info h3 {
+            margin: 0;
+            font-size: 18px;
+             color: black;
+            
+        }
+
+        .category, .platform {
+            font-size: 14px;
+            color: #777;
+            margin: 2px 0;
+        }
+
+        .download-link {
+            text-decoration: none;
+            background: #000000;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            white-space: nowrap;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+             align-self: flex-start; 
+        }
+
+        .download-link svg {
+            width: 16px;
+            height: 16px;
+            fill: white;
+        }
+
+        .download-link:hover {
+            background: #333333;
+        }
+
+  footer {
+        text-align: center;
+        padding: 30px 0;
+        background-color: #f0f0f5; /* Soft Apple style background */
+        color: #333;
+        font-size: 16px;
+        border-top: 1px solid #dcdcdc; /* Light border */
+        margin-top: 40px;
+    }
+
+    footer .author-name {
+        font-weight: bold;
+        font-size: 18px;
+        color: #1d1d1f; /* Apple style text color */
+    }
+
+    footer .course-description {
+        margin-top: 10px;
+        max-width: 800px;
+        margin: auto;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #4a4a4a; /* Slightly lighter grey for the description */
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    footer .course-description strong {
+        font-weight: bold;
+        color: black; /* Apple blue for important terms */
+    }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/whiteicon.png" alt="Logo">
+        <h1>Produkty študentov informatiky</h1>
+        <img src="images/fpv.png" alt="Logo" class="right">
+    </div>
+
+    <div class="app-grid">
+        <!-- Example of the app cards as in the previous code -->
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/colornoiseicon.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">ColorNoise</h3>
+                    <p class="category">Productivity</p>
+                    <p class="platform">macOS</p>
+                </div>
+                <a href="#" class="download-link">Navštíviť</a>
+            </div>
+            <p>Prehrávanie hnedého, ružového a bieleho šumu, ktorý pomáha k sústredeniu a je vždy dostupný priamo v menu bare na vašom Macu.</p>
+           <p class="app-author-info"><b>Autor:</b> <span class="app-author">Peter Hafner</span> (2025)</p>
+        </div>
+         <!-- Example of the app cards as in the previous code -->
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/smatura.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Passicle</h3>
+                    <p class="category">Utilities</p>
+                    <p class="platform">Opera add-on</p>
+                </div>
+                <a href="https://passicle.8u.cz" class="download-link">Navštíviť</a>
+            </div>
+            <p>Generátor hesiel podľa zadaných kritérií.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Samuel Matura</span> (2025)</p>
+        </div>
+         <!-- Example of the app cards as in the previous code -->
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/lrepcik.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">DogFinder</h3>
+                    <p class="category">Lifestyle</p>
+                    <p class="platform">Android</p>
+                </div>
+                <a href="https://dogfinder.jednoduse.cz" class="download-link">Navštíviť</a>
+            </div>
+            <p>Pomáha ľuďom s výberom vhodného plemena psa pre prostredie v ktorom žijú.</p>
+           <p class="app-author-info"><b>Autor:</b> <span class="app-author">Lukáš Repčík</span> (2025)</p>
+        </div>
+         <!-- Example of the app cards as in the previous code -->
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/jhertel.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">IMG Compress</h3>
+                    <p class="category">Productivity</p>
+                    <p class="platform">webová aplikácia</p>
+                </div>
+                <a href="https://perky98.github.io/img_compress/index.html" class="download-link">Navštíviť</a>
+            </div>
+            <p>Kompresovanie obrázkov, kde si môžete vybrať viacero formátov pre exportovanie.</p>
+          <p class="app-author-info"><b>Autor:</b> <span class="app-author">Juraj Hertel</span> (2025)</p>
+        </div>
+         <!-- Example of the app cards as in the previous code -->
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/bhorvathova.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">GreenBill</h3>
+                    <p class="category">Finance</p>
+                    <p class="platform">Android</p>
+                </div>
+                <a href="https://greenbill.8u.cz/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Mobilná aplikácia, ktorá umožňuje evidenciu účteniek.</p>
+           <p class="app-author-info"><b>Autor:</b> <span class="app-author">Barbora Horváthová</span> (2025)</p>
+        </div>
+         <!-- Example of the app cards as in the previous code -->
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/vlykhomanova.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">ReadTimer</h3>
+                    <p class="category">Books</p>
+                    <p class="platform">webová aplikácia</p>
+                </div>
+                <a href="https://lerlixn.space/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Aplikácia pomáha používateľom organizovať čas na čítanie kníh, sledovať pokrok, dosahovať čítacie ciele a pridávať vlastné poznámky prostredníctvom Pomodoro techniky.</p>
+         <p class="app-author-info"><b>Autor:</b> <span class="app-author">Valeriia Lykhomanova</span> (2025)</p>
+        </div>
+         <!-- Example of the app cards as in the previous code -->
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/mrezbarik.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">CopyPilot</h3>
+                    <p class="category">Utilities</p>
+                    <p class="platform">Chrome add-on</p>
+                </div>
+                <a href="https://bcstudent.fpvucm.sk/~rezbarikmiroslav/projektovy_manazment/index.html" class="download-link">Navštíviť</a>
+            </div>
+            <p>Rozšírenie automaticky kopíruje akýkoľvek označený text do schránky a zároveň ho ukladá do histórie s možnosťou blacklistu stránok.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Miroslav Rezbárik</span> (2025)</p>
+        </div>
+         <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/fsmyhel.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Citatio</h3>
+                    <p class="category">Lifestyle</p>
+                    <p class="platform">Chrome add-on</p>
+                </div>
+                <a href="https://fidlikant.github.io/citatio_stranka/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Rozšírenie, ktoré používateľovi každý deň vypíše citát pre povzbudenie.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Filip Šmehyl</span> (2025)</p>
+        </div>
+         <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/mkrajcovic.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">FocusIQ</h3>
+                    <p class="category">Productivity</p>
+                    <p class="platform">Chrome add-on</p>
+                </div>
+                <a href="https://mxrshall.github.io/focusTabweb/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Extension na prehliadač chrome pre detailnejšie sledovanie času stráveného na jednotlivých kartách.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Martin Krajčovič</span> (2025)</p>
+        </div>
+            <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/pvarhlik.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Receptio</h3>
+                    <p class="category">Utilities</p>
+                    <p class="platform">Android</p>
+                </div>
+                <a href="https://pvarh.github.io/receptio/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Mobilná aplikácia na zapisovanie receptov.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Peter Varhalík</span> (2025)</p>
+        </div>
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/mobal.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Darker</h3>
+                    <p class="category">Utilities</p>
+                    <p class="platform">Chrome add-on</p>
+                </div>
+                <a href="https://martinobal1.github.io/darker-landingpage/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Rozšírenie, ktoré automaticky zmení zo svetlého pozadia na tmavé.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Martin Obal</span> (2025)</p>
+        </div>
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/sbuchova.jpg" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">MediTime</h3>
+                    <p class="category">Medical</p>
+                    <p class="platform">Android</p>
+                </div>
+                <a href="https://www.meditime.maweb.eu" class="download-link">Navštíviť</a>
+            </div>
+            <p>Inteligentný pripomienkovač liekov s možnosťou prispôsobenia dávkovania a evidenciou užívania.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Sabina Buchová</span> (2025)</p>
+        </div>
+        <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/akuruc.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">BandwidthMonitor</h3>
+                    <p class="category">Utilities</p>
+                    <p class="platform">Chrome add-on</p>
+                </div>
+                <a href="https://loren0x.github.io/Bandwidth-Monitor/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Toto rozšírenie vám umožňuje monitorovať šírku pásma siete meraním rýchlosti sťahovania a odosielania.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Adam Kuruc</span> (2025)</p>
+        </div>
+         <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/jdanisova.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">DoubleTrouble</h3>
+                    <p class="category">Education</p>
+                    <p class="platform">webová aplikácia</p>
+                </div>
+                <a href="http://doubletrouble.infy.uk/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Interaktívna animácia vysvetľujúca tvorbu obojsmerne zreťazeného zoznamu, pridania prvkov na koniec zoznamu v jazyku C.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Janka Danišová</span> (2025)</p>
+        </div>
+          <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/pdiaz.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">ClipSort</h3>
+                    <p class="category">Developer Tools</p>
+                    <p class="platform">macOS</p>
+                </div>
+                <a href="http://clipsort.jecool.net" class="download-link">Navštíviť</a>
+            </div>
+            <p>Aplikácia, ktorá automaticky monitoruje schránku, čistí text od formátovania, kategorizuje ho ako text, kód alebo URL, uchováva históriu.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Pablo Díaz</span> (2025)</p>
+        </div>
+             <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/jdudik.jpg" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Convertly</h3>
+                    <p class="category">Utilities</p>
+                    <p class="platform">Opera add-on</p>
+                </div>
+                <a href="https://convertly.jecool.net" class="download-link">Navštíviť</a>
+            </div>
+            <p>Rozšírenie, ktoré automaticky konvertuje označené jednotky na tvoje preferované miery priamo počas prehliadania.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Jakub Dudík</span> (2025)</p>
+        </div>
+                   <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/rsasala.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">PicXtract</h3>
+                    <p class="category">Graphics & Design</p>
+                    <p class="platform">webová aplikácia</p>
+                </div>
+                <a href="https://nikhate.github.io/PicXtract/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Konvertuje PDF strany na obrázky, ktoré je možné stiahnuť všetky naraz alebo jednotlivo.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Radovan Šašala</span> (2025)</p>
+        </div>
+                    <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/tkanko.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Web image converter</h3>
+                    <p class="category">Developer Tools</p>
+                    <p class="platform">webová aplikácia</p>
+                </div>
+                <a href="https://nouzi.github.io/image-converter/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Webový konverter pre konverziu JPG,JPEG,PNG do WEBP s možnosťou kompresie aj offline.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Tomáš Kanko</span> (2025)</p>
+        </div>
+                  <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/antonvovk.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">CraftIQ</h3>
+                    <p class="category">Bussines</p>
+                    <p class="platform">webová aplikácia</p>
+                </div>
+                <a href="https://moonlit-paprenjak-6f5c38.netlify.app/" class="download-link">Navštíviť</a>
+            </div>
+            <p>AI nástroj na tvorbu životopisov, ktorý ti pomôže jednoducho vytvoriť uhladený a profesionálny životopis.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Anton Vovk</span> (2025)</p>
+        </div>
+                    <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/vmykhalov.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Anime Character Builder</h3>
+                    <p class="category">Entertainment</p>
+                    <p class="platform">webová aplikácia</p>
+                </div>
+                <a href="https://animecharacterbuilder.tode.cz/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Jednoduchý nástroj na tvorbu anime postáv.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Vladyslav Mykhailovskyi</span> (2025)</p>
+        </div>
+                    <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/mfedor.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Hubárik</h3>
+                    <p class="category">Lifetime</p>
+                    <p class="platform">Android</p>
+                </div>
+                <a href="https://student.fpvucm.sk/~matusfedor/bakalarka/stranka_hub.html" class="download-link">Navštíviť</a>
+            </div>
+            <p>Sprievodca pre slovenského hubára.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Matus Fedor</span> (2025)</p>
+        </div>
+                <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/mkurcik.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">ChromaNova</h3>
+                    <p class="category">Graphics & Design</p>
+                    <p class="platform">Windows</p>
+                </div>
+                <a href="https://vesmirnykebab.github.io/ChromaNova/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Aplikácia pre výber farby a generovanie paliet.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Martin Kurčík</span> (2025)</p>
+        </div>
+                <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/jgodar.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">StudySprint</h3>
+                    <p class="category">Productivity</p>
+                    <p class="platform">watchOS</p>
+                </div>
+                <a href="http://studytime.maweb.eu/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Pomorodo aplikácia pre Apple Watch s možnosťou vytvorenia udalostí.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Jakub Godár</span> (2025)</p>
+        </div>
+               <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/abalala.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Simple Pomodoro Timer</h3>
+                    <p class="category">Productivity</p>
+                    <p class="platform">Opera add-on</p>
+                </div>
+                <a href="https://simplepomodorotimer.jecool.net" class="download-link">Navštíviť</a>
+            </div>
+            <p>Jednoduchý, nerušivý časovač, ktorý ti pomôže sústrediť sa a dokončiť úlohy.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Adam Balala</span> (2025)</p>
+        </div>
+              <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/jjulis.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Easy Webp</h3>
+                    <p class="category">Utilities</p>
+                    <p class="platform">macOS</p>
+                </div>
+                <a href="https://easywebp.julis.sk" class="download-link">Navštíviť</a>
+            </div>
+            <p>Jednoduchý konvertor z .jpg na .webp, žijúci jedine v menu bare.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Jakub Juliš</span> (2025)</p>
+        </div>
+                <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/sgombarik.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Bytové Odpočty</h3>
+                    <p class="category">Utilities</p>
+                    <p class="platform">Android</p>
+                </div>
+                <a href="https://meranie.jednoduse.cz/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Praktické zapisovanie údajov o spotrebe energií v bytovkách.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Samuel Gombárik</span> (2025)</p>
+        </div>
+                <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/mpetkova.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">EchoLab</h3>
+                    <p class="category">Music</p>
+                    <p class="platform">Webová aplikácia</p>
+                </div>
+                <a href="https://echolablooper.vercel.app/" class="download-link">Navštíviť</a>
+            </div>
+            <p>EchoLab je jednoduchá free aplikácia na nahrávanie a mixovanie hudby.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Martina Peťková</span> (2025)</p>
+        </div>
+                   <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/jmihalik.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Car Service Calendar</h3>
+                    <p class="category">Lifestyle</p>
+                    <p class="platform">Android</p>
+                </div>
+                <a href="https://car-service-calendar.4fan.cz" class="download-link">Navštíviť</a>
+            </div>
+            <p>chcem mať možnosť uložiť viacero áut do aplikácie, aby som mal pod kontrolou údržbu celého firemného vozového parku.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Jakub Mihálik</span> (2025)</p>
+        </div>
+                           <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/mklimek.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Ohmigo</h3>
+                    <p class="category">Utilities</p>
+                    <p class="platform">iOS</p>
+                </div>
+                <a href="https://klimek-milan.github.io/ohmigo/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Aplikácia na výpočet hodnoty rezistorov pomocou analýzy farieb pásikov, určená pre študentov a nadšencov elektroniky.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Milan Klimek</span> (2025)</p>
+        </div>
+                       <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/mdobias.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">HydroHugg</h3>
+                    <p class="category">Healthcare & Finance</p>
+                    <p class="platform">Chrome add-on</p>
+                </div>
+                <a href="https://spontaneous-nasturtium-21a579.netlify.app/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Extension pripomienky pitia vody.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Martin Dobiaš</span> (2025)</p>
+        </div>
+                     <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/rslezak.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">HighlightHunter</h3>
+                    <p class="category">Developer Tools</p>
+                    <p class="platform">Firefox add-on</p>
+                </div>
+                <a href="https://highlighthunterapp.github.io/firefox/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Zvýraznovač textu na webstránke, každý výskyt.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Roman Slezak</span> (2025)</p>
+        </div>
+                     <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/vshevchuk.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">EyeCare</h3>
+                    <p class="category">Healthcare & Finance</p>
+                    <p class="platform">Windows</p>
+                </div>
+                <a href="https://vadad237.github.io/EyeCare_web/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Aplikácia na cvičenie očí, ktorá pomáha predchádzať digitálnej únave spôsobenej dlhodobým sledovaním obrazoviek.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Vadym Shevchuk</span> (2025)</p>
+        </div>
+                   <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/jkopsik.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Pestuj</h3>
+                    <p class="category">Lifestyle</p>
+                    <p class="platform">iOS</p>
+                </div>
+                <a href="https://jusepe96.github.io/Pestuj/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Správa rastlín pre nadšeného domáceho pestovateľa.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Jozef Kopšík</span> (2025)</p>
+        </div>
+                  <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/rfedor.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Palettica</h3>
+                    <p class="category">Lifestyle</p>
+                    <p class="platform">Android</p>
+                </div>
+                <a href="https://romanf3.github.io/PaletticaWeb/" class="download-link">Navštíviť</a>
+            </div>
+            <p>Jednoduchá aplikácia pre mixovanie farieb.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Roman Fedor</span> (2025)</p>
+        </div>
+              <div class="app-card" onclick="expandCard(this)">
+            <div class="card-header">
+                <img src="images/mborak.png" alt="App Icon" class="app-icon">
+                <div class="card-info">
+                    <h3 class="app-name">Simple Calendar</h3>
+                    <p class="category">Productivity</p>
+                    <p class="platform">Chrome add-on</p>
+                </div>
+                <a href="https://cgborky.github.io/index" class="download-link">Navštíviť</a>
+            </div>
+            <p>Minimalistická aplikácia na prehľadné zobrazovanie, správu a vytváranie udalostí s podporou synchronizácie s Google Kalendárom.</p>
+            <p class="app-author-info"><b>Autor:</b> <span class="app-author">Michal Borák</span> (2025)</p>
+        </div>
+    </div>
+    
+
+    <footer>
+    <p class="author-name">Mgr. Peter Hafner</p>
+    <p class="course-description">
+        <strong>Projektový manažment</strong> je kurz, ktorý sa zameriava na solídny proces vývoja produktu so zameraním na samostatných indie vývojárov. Študenti sa naučia, ako vyvinúť a uviesť produkt na trh v podobe <strong>Minimal Viable Product (MVP)</strong>, čo je základná verzia produktu s minimálnymi funkciami potrebnými na validáciu trhu a získanie spätnej väzby od užívateľov. Tento prístup je ideálny pre jednotlivcov, ktorí chcú rýchlo otestovať svoj nápad, bez zbytočných nákladov a zložitých procesov.
+    </p>
+    <br>
+    <center>
+          <img src="images/fpv.png" alt="Logo" class="img_footer">
+    </center>
+   
+</footer>
+
+</body>
+</html>

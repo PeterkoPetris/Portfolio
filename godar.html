@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySprint</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 0;
+      background: #1c1c1c;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      color: #ddd;
+    }
+
+    .container {
+      background-color: #2d2d2d;
+      padding: 40px 60px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 90%;
+      max-width: 800px;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 20px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    h1 {
+      color: #e0eafc;
+      margin-bottom: 25px;
+      font-size: 32px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #bbb;
+      margin-bottom: 15px;
+    }
+
+    a {
+      color: #4a90e2;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .links-contact-wrapper {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid #444;
+      flex-wrap: wrap;
+    }
+
+    .links-contact-wrapper .contact {
+      flex: 1 1 45%;
+      text-align: left;
+    }
+
+    .funcs {
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+      background-color: #3a3a3a;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+
+      .links-contact-wrapper {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .links-contact-wrapper .contact {
+        flex: 1 1 100%;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .funcs {
+        margin: 0 auto 20px auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px 15px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      p, ol, li {
+        font-size: 14px;
+      }
+
+      .funcs {
+        padding: 15px;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+      }
+
+      img#watchScreen {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://raw.githubusercontent.com/JakubGodar/StudyTImeWeb/refs/heads/main/StudyTime/StudyTImeIcon.png" alt="StudySprint Logo" class="logo" />
+
+    <h1>StudySprint</h1>
+    <p>
+      Simple and focused productivity tool designed for students who want to manage their study time more effectively. With a built-in Pomodoro timer, task scheduling, and smart notifications, you can stay on track and never miss your study goals — directly from your iPhone or Apple Watch.
+    </p>
+
+    <h2 style="color: #e0eafc; margin-top: 40px">📸 App Preview</h2>
+    <div style="display: flex; justify-content: center; margin-bottom: 20px">
+      <div style="width: 200px; height: 400px; border-radius: 30px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+        <img id="watchScreen" src="https://raw.githubusercontent.com/JakubGodar/StudyTImeWeb/refs/heads/main/StudyTime/Timer.png" alt="App Preview" style="width: 100%; height: auto; object-fit: cover" />
+      </div>
+    </div>
+
+    <script>
+      const images = [
+        "https://github.com/JakubGodar/StudyTImeWeb/blob/main/StudyTime/Counter.png?raw=true",
+        "https://github.com/JakubGodar/StudyTImeWeb/blob/main/StudyTime/Counter.png?raw=true",
+        "https://github.com/JakubGodar/StudyTImeWeb/blob/main/StudyTime/TaskList.png?raw=true",
+        "https://github.com/JakubGodar/StudyTImeWeb/blob/main/StudyTime/CreateTask.png?raw=true",
+      ];
+      let currentIndex = 0;
+      const imgElement = document.getElementById("watchScreen");
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        imgElement.src = images[currentIndex];
+      }, 2000);
+    </script>
+
+    <h2>Key Features</h2>
+    <div style="display: flex; flex-wrap: wrap; padding: 20px; border-radius: 12px; color: #ddd; text-align: left; gap: 20px; justify-content: space-between; text-align: center;">
+      <div class="funcs">
+        <h3>⏱️ Smart Study Timer</h3>
+        <p>Pomodoro-style countdown with pause, reset, and haptic feedback – optimized for both iPhone and Apple Watch.</p>
+      </div>
+      <div class="funcs">
+        <h3>📋 Quick Task Planning</h3>
+        <p>Create study tasks with a start time and duration, and easily manage them in a simple task list.</p>
+      </div>
+      <div class="funcs">
+        <h3>🔔 Timely Notifications</h3>
+        <p>Local notifications to remind you when it's time to start a task or when your study session ends – even in the background.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; background-color: #3a3a3a; padding: 20px; border-radius: 12px; color: #ddd; text-align: left;">
+      <h1 style="color: #e0eafc">🛠 Installation Guide</h1>
+      <h2 style="color: #e0eafc">How to install the app via TestFlight</h2>
+      <ol style="line-height: 1.7; padding-left: 20px">
+        <li>Click the “Download via TestFlight” button below.</li>
+        <li>If you don’t have the <strong>TestFlight</strong> app installed, you’ll be redirected to the App Store — install it first.</li>
+        <li>Once TestFlight opens, accept the invitation to join the beta testing.</li>
+        <li>Tap “Install” to download the app to your iPhone.</li>
+        <li>After installation, the app should automatically appear on your Apple Watch as well.</li>
+      </ol>
+
+      <h2 style="color: #e0eafc">⚠️ If it doesn’t appear automatically, you can enable it manually in the Watch app (see below).</h2>
+      <p>If the app doesn’t appear automatically on your Apple Watch, follow these steps:</p>
+      <ol style="line-height: 1.7; padding-left: 20px">
+        <li>Open the <strong>Watch</strong> app on your iPhone.</li>
+        <li>Go to the <strong>My Watch</strong> tab.</li>
+        <li>Scroll down to find <strong>StudySprint</strong> in the list of available apps.</li>
+        <li>Make sure the toggle <strong>“Show App on Apple Watch”</strong> is turned ON.</li>
+        <li>Wait a few moments — the app should now appear on your Apple Watch.</li>
+      </ol>
+
+      <div style="text-align: center; margin-top: 20px">
+        <a href="https://testflight.apple.com/join/YMcQHPf6" target="_blank">
+          <img src="https://raw.githubusercontent.com/JakubGodar/StudyTImeWeb/refs/heads/main/StudyTime/testflight.png" alt="Get the beta on TestFlight" style="width: 250px; height: 80px" />
+        </a>
+        <p style="font-size: 14px; color: #888; margin-top: 8px">
+          ⚠️ This link works only on Apple devices (iPhone, iPad, Apple Watch).
+        </p>
+      </div>
+    </div>
+
+    <div style="padding: 0 10px; margin-top: 20px">
+      <a href="https://www.producthunt.com/posts/studysprint?embed=true&utm_source=badge-featured&utm_medium=badge&utm_souce=badge-studysprint" target="_blank">
+        <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=952300&theme=dark&t=1744384302291" alt="StudySprint on Product Hunt" width="250" height="54" />
+      </a>
+      <h2 style="color: #e0eafc">🚀 Check on Product Hunt</h2>
+    </div>
+
+    <div class="links-contact-wrapper">
+      <div class="contact">
+        <p><strong>Links</strong></p>
+        <p>LinkedIn – <a href="https://www.linkedin.com/posts/fellow-man-b3220535b_studytime-app-on-applewatch-for-scheduling-activity-7315053056016957440-EzW4?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFmNsBYB_NJNESM1onVYbrEZrmddGpWDXtY" target="_blank">Visit on LinkedIn</a></p>
+        <p>Youtube – <a href="https://www.youtube.com/shorts/EOvxSgWNN_Q" target="_blank">View on Youtube</a></p>
+        <p>Instagram – <a href="https://www.instagram.com/p/DIJwqRsRKfF/" target="_blank">View on Instagram</a></p>
+        <p>X – <a href="https://x.com/FeLLoWM65269859/status/1909284776026222901" target="_blank">Check it out on X</a></p>
+        <p>GitHub – <a href="https://github.com/JakubGodar/StudyTime" target="_blank">View on GitHub</a></p>
+        <p>TikTok – <a href="https://www.tiktok.com/@fellowman6/video/7493271660301225238" target="_blank">Watch on TikTok</a></p>
+      </div>
+
+      <div class="contact">
+        <p><strong>Contact</strong></p>
+        <p>Name: Jakub Godár</p>
+        <p>Email: <a href="mailto:2820974@ucm.sk">2820974@ucm.sk</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

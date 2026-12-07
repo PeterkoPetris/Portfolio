@@ -1,0 +1,21 @@
+[
+      {
+        "name": "Skladka 1",
+        "checks": 18,
+        "kraj": "Trnavský",
+        "size": "malá"
+      },
+      {
+        "name": "Skladka 2",
+        "checks": 13,
+        "kraj": "Bratislavský",
+        "size": "stredná"
+      },
+      {
+        "name": "Skladka 3",
+        "checks": 2,
+        "kraj": "Košický",
+        "size": "veľká"
+      }
+    ]
+
